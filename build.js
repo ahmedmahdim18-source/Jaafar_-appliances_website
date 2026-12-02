@@ -323,7 +323,7 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
   <div class="hero-content">
     <div class="hero-eyebrow">San Antonio, Texas · Serving All Brands</div>
     <h1>Expert<br><span class="g">Appliance</span><span class="o">Repair</span></h1>
-    <p class="hero-sub">Ali comes directly to your home to fix what's broken — fast, honest, and at a fair price. Satisfaction guaranteed on every job.</p>
+    <p class="hero-sub">fast, honest, and at a fair price. Satisfaction guaranteed on every job.</p>
     <div class="hero-actions">
       <a href="tel:${contactData.phone_raw}" class="btn-primary">Call ${contactData.phone}</a>
       <a href="#" onclick="switchTab('services',event)" class="btn-ghost">See Services</a>
