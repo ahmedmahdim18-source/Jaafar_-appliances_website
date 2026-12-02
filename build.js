@@ -107,14 +107,16 @@ function servicesHTML() {
 }
 
 function reviewsHTML() {
+  const googleReviewsUrl = 'https://www.google.com/search?q=Jaafar+Appliances+San+Antonio+reviews';
   return allReviews.map(r => `
-    <div class="review-card">
+    <a class="review-card" href="${googleReviewsUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;cursor:pointer;">
       <div class="review-stars">★★★★★</div>
       <p class="review-text">${r.text}</p>
       <div class="review-author">${r.author}</div>
       <div class="review-date">${r.date}${r.badge ? ' · ' + r.badge : ''}</div>
       <div class="review-platform">Google Review</div>
-    </div>`).join('\n');
+    </a>
+  `).join('\n');
 }
 
 // ── Full HTML template ────────────────────────────────────────────────────
