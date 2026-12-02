@@ -425,7 +425,7 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Preventive Maintenance</span><span class="appliance-row-desc">Cleaning, inspections, tune-ups</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Emergency Repair</span><span class="appliance-row-desc">Same-day response when available</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">In-Home Only</span><span class="appliance-row-desc">Ali comes to you — no hauling required</span></div>
-            <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">No Samsung TV Repair</span><span class="appliance-row-desc">Ali does not service Samsung TVs</span></div>
+            <div class="appliance-row" style="border-color:rgba(201,168,76,.45);background:rgba(201,168,76,.06);"><span class="appliance-row-num">!</span><span class="appliance-row-name">Samsung TV Notice</span><span class="appliance-row-desc">Ali does not repair Samsung TVs</span></div>
           </div>
         </div>
       </div>
