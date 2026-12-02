@@ -46,15 +46,7 @@ const reviews       = reviewsData.reviews || [];
 
 // ── Fallback content when CMS is empty ───────────────────────────────────
 
-const defaultGallery = [
-  { title:'Samsung Washer Repair', image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85', appliance:'Washer', brand:'Samsung', description:"Fixed a front-load washer that wouldn't drain — replaced the pump and cleaned the filter for full performance.", featured:'true' },
-  { title:'LG Refrigerator Repair', image:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=85', appliance:'Refrigerator', brand:'LG', description:'Diagnosed a fridge that stopped cooling entirely — replaced the compressor relay and tested the full system.', featured:'false' },
-  { title:'Whirlpool Dryer Repair', image:'https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=500&q=85', appliance:'Dryer', brand:'Whirlpool', description:'Replaced a broken heating element on a dryer that was running cold.', featured:'false' },
-  { title:'Bosch Dishwasher Repair', image:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=85', appliance:'Dishwasher', brand:'Bosch', description:'Fixed a dishwasher leaking onto the kitchen floor — replaced the door seal and tested thoroughly.', featured:'false' },
-  { title:'GE Appliance Installation', image:'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=85', appliance:'Installation', brand:'GE', description:'Full installation of a new stacked washer and dryer including all hookups and level check.', featured:'false' },
-  { title:'Maytag Washer Service', image:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=85', appliance:'Washer', brand:'Maytag', description:'Washer vibrating excessively — rebalanced the drum and replaced worn suspension rods.', featured:'false' },
-  { title:'Frigidaire Freezer Repair', image:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=900&q=85', appliance:'Freezer', brand:'Frigidaire', description:'Repaired a chest freezer with excessive frost build-up — defrosted and replaced the door gasket seal.', featured:'true' },
-];
+const defaultGallery = [];
 
 const defaultServices = [
   { title:'Washer Repair', image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80', description:"Not draining, won't spin, or making noise? Ali diagnoses and fixes all washer issues quickly so laundry day gets back on track." },
@@ -241,7 +233,7 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);line-h
 .brand-card:hover{background:rgba(201,168,76,0.05);transform:translateY(-3px);}
 .brand-card:hover::after{transform:scaleX(1);}
 .brand-card-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;color:var(--white);margin-bottom:.4rem;}
-.brand-card-origin{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+.brand-card-origin{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var,--gold;}
 .brand-card-desc{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.6rem;}
 .brands-footer{margin-top:2rem;padding:1.5rem 2rem;border:1px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.04);display:flex;align-items:center;gap:1.5rem;}
 .brands-footer-icon{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);}
