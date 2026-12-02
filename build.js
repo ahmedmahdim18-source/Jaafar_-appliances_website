@@ -419,13 +419,13 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
         <div class="appliances-col reveal-right">
           <h3>Types of Service</h3>
           <div class="appliance-list stagger">
+            <div class="appliance-row" style="border-color:rgba(201,168,76,.65);background:rgba(201,168,76,.09);"><span class="appliance-row-num">!</span><span class="appliance-row-name">Samsung TV Notice</span><span class="appliance-row-desc">Ali does not repair Samsung TVs</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Diagnostic &amp; Repair</span><span class="appliance-row-desc">Find the problem, fix it same visit</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Parts Replacement</span><span class="appliance-row-desc">Motors, pumps, heating elements &amp; more</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">New Appliance Installation</span><span class="appliance-row-desc">Hookups, leveling, test runs</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Preventive Maintenance</span><span class="appliance-row-desc">Cleaning, inspections, tune-ups</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Emergency Repair</span><span class="appliance-row-desc">Same-day response when available</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">In-Home Only</span><span class="appliance-row-desc">Ali comes to you — no hauling required</span></div>
-            <div class="appliance-row" style="border-color:rgba(201,168,76,.45);background:rgba(201,168,76,.06);"><span class="appliance-row-num">!</span><span class="appliance-row-name">Samsung TV Notice</span><span class="appliance-row-desc">Ali does not repair Samsung TVs</span></div>
           </div>
         </div>
       </div>
