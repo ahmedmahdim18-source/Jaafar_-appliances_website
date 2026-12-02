@@ -368,7 +368,7 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
       <div class="services-header reveal">
         <div class="section-label">What Ali Does</div>
         <h2>Expert Solutions<br>For Every Appliance</h2>
-        <p>Ali comes directly to your home — no hauling, no waiting. He diagnoses and fixes the problem on the spot, with a clear price before any work starts.</p>
+        <p>Ali comes directly to your home to give you a quote and if you accept, he will do it same day if parts avaliable or need to come back a different day.— no hauling, no waiting. He diagnoses and fixes the problem on the spot, with a clear price before any work starts.</p>
       </div>
       <div class="services-grid stagger">${servicesHTML()}</div>
     </div>
@@ -425,6 +425,7 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Preventive Maintenance</span><span class="appliance-row-desc">Cleaning, inspections, tune-ups</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">Emergency Repair</span><span class="appliance-row-desc">Same-day response when available</span></div>
             <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">In-Home Only</span><span class="appliance-row-desc">Ali comes to you — no hauling required</span></div>
+            <div class="appliance-row"><span class="appliance-row-num">—</span><span class="appliance-row-name">No Samsung TV Repair</span><span class="appliance-row-desc">Ali does not service Samsung TVs</span></div>
           </div>
         </div>
       </div>
@@ -526,10 +527,9 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
           <a href="tel:${contactData.phone_raw}" class="btn-primary" style="display:inline-flex;">Call Ali · ${contactData.phone}</a>
         </div>
         <div class="reveal-right" style="position:relative;">
-          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700&q=85" alt="Appliance technician at work" style="width:100%;height:500px;object-fit:cover;filter:grayscale(20%);"/>
-          <div style="position:absolute;bottom:-1.5rem;left:-1.5rem;background:var(--black);border:1px solid var(--gold);padding:2rem 2.5rem;animation:glow-pulse 3s ease-in-out infinite;">
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);line-height:1;">${contactData.experience}</div>
-            <div style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;">Years Experience</div>
+          <div style="background:var(--black);border:1px solid var(--gold);padding:2.5rem;animation:glow-pulse 3s ease-in-out infinite;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--gold);line-height:1;">${contactData.experience}</div>
+            <div style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.5rem;">Years Experience</div>
           </div>
         </div>
       </div>
@@ -586,7 +586,6 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
             <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);line-height:1;">Same Day</div>
             <p style="color:var(--muted);font-size:.85rem;margin-top:.5rem;line-height:1.6;">In most cases Ali can come out the same day you call.</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700&q=85" alt="Ali at work" style="width:100%;height:220px;object-fit:cover;margin-top:1.5rem;filter:grayscale(20%);"/>
         </div>
       </div>
     </div>
