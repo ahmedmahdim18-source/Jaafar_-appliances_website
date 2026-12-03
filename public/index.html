@@ -779,8 +779,8 @@ function showGalleryImage(index){
   lightboxImage.alt=galleryImages[galleryIndex].alt;
   lightboxCount.textContent=(galleryIndex+1)+' / '+galleryImages.length;
 }
-function openLightbox(index){showGalleryImage(index);lightbox.classList.add('open');document.body.style.overflow='hidden';}
-function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';}
+function openLightbox(index){showGalleryImage(index);lightbox.classList.add('open');document.body.style.overflow='hidden';document.body.style.cursor='default';cursor.style.display='none';ring.style.display='none';}
+function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';document.body.style.cursor='none';cursor.style.display='block';ring.style.display='block';}
 document.querySelectorAll('[data-gallery-index]').forEach(item=>{
   item.addEventListener('click',()=>openLightbox(Number(item.dataset.galleryIndex)));
   item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(Number(item.dataset.galleryIndex));}});
