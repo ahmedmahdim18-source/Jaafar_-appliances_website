@@ -86,10 +86,6 @@ function galleryHTML() {
           <img class="gal-img" src="${item.image}" alt="${item.title}"/>
           <div class="gal-shine"></div>
         </div>
-        <div class="gal-info">
-          <div class="gal-tag">${item.appliance} · ${item.brand}</div>
-          <div class="gal-desc">${item.description}</div>
-        </div>
       </div>`;
   }).join('\n');
 }
@@ -252,9 +248,6 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);line-h
 .gal-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.12) 0%,transparent 55%);opacity:.35;transition:opacity .4s;}
 .gal-item:hover .gal-img{transform:scale(1.06);filter:grayscale(0%);}
 .gal-item:hover .gal-shine{opacity:1;}
-.gal-info{padding:.75rem 1rem;background:linear-gradient(to top,rgba(8,8,8,.96),rgba(8,8,8,.78));border-top:1px solid var(--border);}
-.gal-tag{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem;}
-.gal-desc{font-size:.78rem;color:rgba(245,240,232,.82);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:4rem;border:1.5px solid var(--border);}
 .review-card{background:var(--card);padding:2.5rem;position:relative;overflow:hidden;transition:background .3s;}
 .review-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:8rem;line-height:.7;color:rgba(201,168,76,0.07);position:absolute;top:1rem;right:1.5rem;pointer-events:none;}
