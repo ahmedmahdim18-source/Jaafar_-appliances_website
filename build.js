@@ -81,7 +81,7 @@ function galleryHTML() {
   return gallery.map((item, i) => {
     const size = patterns[i % patterns.length];
     return `
-      <div class="gal-item gal-${size}">
+      <div class="gal-item gal-${size}" data-gallery-index="${i}" role="button" tabindex="0" aria-label="Open ${item.title}">
         <div class="gal-img-wrap">
           <img class="gal-img" src="${item.image}" alt="${item.title}"/>
           <div class="gal-shine"></div>
@@ -294,7 +294,16 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
 .stagger.visible>*:nth-child(4){opacity:1;transform:none;transition-delay:.35s;}
 .stagger.visible>*:nth-child(5){opacity:1;transform:none;transition-delay:.45s;}
 .stagger.visible>*:nth-child(6){opacity:1;transform:none;transition-delay:.55s;}
-@media(max-width:900px){nav{padding:1.2rem 1.5rem;}.nav-links{display:none;}#hero{padding:0 1.5rem;}.hero-stats{display:none;}.t-section{padding:4rem 1.5rem;}.why-grid{grid-template-columns:1fr;}.why-visual{display:none;}.contact-grid{grid-template-columns:1fr;}.reviews-grid{grid-template-columns:1fr;}.services-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem;}.appliances-layout{grid-template-columns:1fr;gap:3rem;}.brands-grid{grid-template-columns:repeat(2,1fr);}.gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;}.gal-wide{grid-column:span 2;}.gal-tall{grid-row:span 1;}footer{flex-direction:column;gap:1.5rem;text-align:center;}.tab-btn{min-width:100px;font-size:.68rem;padding:1rem;}.about-grid{grid-template-columns:1fr!important;}.values-grid{grid-template-columns:1fr!important;}}
+.lightbox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;}
+.lightbox.open{opacity:1;visibility:visible;}
+.lightbox-image{max-width:calc(100vw - 180px);max-height:82vh;object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,.65);}
+.lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;border:1px solid rgba(201,168,76,.45);background:rgba(8,8,8,.85);color:var(--gold-light);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,border-color .2s;}
+.lightbox-close:hover,.lightbox-prev:hover,.lightbox-next:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.lightbox-close{top:24px;right:24px;width:46px;height:46px;font-size:1.5rem;border-radius:50%;}
+.lightbox-prev,.lightbox-next{top:50%;width:54px;height:54px;border-radius:50%;font-size:1.8rem;transform:translateY(-50%);}
+.lightbox-prev{left:28px;}.lightbox-next{right:28px;}
+.lightbox-count{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.72);}
+@media(max-width:900px){.lightbox-image{max-width:calc(100vw - 32px);max-height:76vh;}.lightbox-prev,.lightbox-next{top:auto;bottom:18px;transform:none;width:48px;height:48px;}.lightbox-prev{left:calc(50% - 68px);}.lightbox-next{right:calc(50% - 68px);}.lightbox-count{bottom:32px;font-size:0;color:transparent;}.lightbox-close{top:16px;right:16px;}}
 </style>
 </head>
 <body>
@@ -578,6 +587,14 @@ footer{border-top:1px solid var(--border);padding:3rem;display:flex;align-items:
   </div>
 </div>
 
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+  <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
+  <button class="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+  <img class="lightbox-image" src="" alt="Full-size gallery image"/>
+  <button class="lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+  <div class="lightbox-count"></div>
+</div>
+
 <footer>
   <div class="footer-logo">Jaafar<span>.</span> Appliances</div>
   <div class="footer-copy">© 2025–2026 Jaafar Appliances · San Antonio, TX</div>
@@ -624,6 +641,34 @@ function switchTab(name,e){
 }
 window.switchTab=switchTab;
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(el=>observer.observe(el));
+</script>
+<script>
+const lightbox=document.getElementById('lightbox');
+const lightboxImage=lightbox.querySelector('.lightbox-image');
+const lightboxCount=lightbox.querySelector('.lightbox-count');
+let galleryIndex=0;
+const galleryImages=[...document.querySelectorAll('.gal-img')].map(img=>({src:img.src,alt:img.alt}));
+function showGalleryImage(index){
+  if(!galleryImages.length)return;
+  galleryIndex=(index+galleryImages.length)%galleryImages.length;
+  lightboxImage.src=galleryImages[galleryIndex].src;
+  lightboxImage.alt=galleryImages[galleryIndex].alt;
+  lightboxCount.textContent=(galleryIndex+1)+' / '+galleryImages.length;
+}
+function openLightbox(index){showGalleryImage(index);lightbox.classList.add('open');document.body.style.overflow='hidden';}
+function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('[data-gallery-index]').forEach(item=>{
+  item.addEventListener('click',()=>openLightbox(Number(item.dataset.galleryIndex)));
+  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(Number(item.dataset.galleryIndex));}});
+});
+lightbox.querySelector('.lightbox-close').addEventListener('click',closeLightbox);
+lightbox.querySelector('.lightbox-prev').addEventListener('click',()=>showGalleryImage(galleryIndex-1));
+lightbox.querySelector('.lightbox-next').addEventListener('click',()=>showGalleryImage(galleryIndex+1));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('open'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')showGalleryImage(galleryIndex-1);if(e.key==='ArrowRight')showGalleryImage(galleryIndex+1);});
+let touchStartX=0;
+lightbox.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX;},{passive:true});
+lightbox.addEventListener('touchend',e=>{const distance=e.changedTouches[0].clientX-touchStartX;if(Math.abs(distance)>50){showGalleryImage(galleryIndex+(distance<0?1:-1));}},{passive:true});
 </script>
 </body>
 </html>`;
